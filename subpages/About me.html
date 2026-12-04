@@ -1,215 +1,49 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8" >
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-    <link rel="stylesheet" href="../styling/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
-    <title>About me</title>
-    <style>
-      .abcontainer > h2{
-        display: grid;
-        grid-column: span 2;
-        font-size: 100px;
-        font-family: 'Lobster', sans-serif;
-      }
-      .abcontainer{
-        display: grid;
-        flex-wrap: wrap;
-        gap: 20px;
-        padding: 40px;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto;
-        font-family: 'Lobster', sans-serif;
-        min-height: 60vh;
-      }
-      .flcontainer{
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-        margin-left: var(--content-offset);
-      }
-      .firstpart,
-      .secondpart{
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 8px 204px rgba(0, 0, 0, 0.45);
-        border-radius: 10px;
-        padding: 12px 10px 0px 20px;
-        backdrop-filter: blur(8px) saturate(120%);
-        -webkit-backdrop-filter: blur(8px) saturate(120%);
-        overflow: hidden;
-        }
-        .secondpart{
-          /* box sized to content, not full column */
-          display: inline-block;
-          width: -moz-fit-content;
-          width: fit-content;
-          max-width: 90%;
-          vertical-align: top;
-          text-align: left;
-          justify-self: start;
-          align-self: start; /* prevent grid from stretching the item to full row height */
-          box-sizing: border-box;
-          padding: 12px 20px; /* smaller vertical padding so height matches text more closely */
-        }
-
-        @media (max-width: 600px) {
-          .secondpart{
-            display: block;
-            width: 100%;
-            box-sizing: border-box;
-          }
-        }
-      h4{
-        font-size: 20px;
-      }
-
-      h3{
-        font-family: 'Source Sans 3', sans-serif;
-      }
-
-      p{
-        font-family: 'Source Sans 3', sans-serif;
-      }
-
-      ol li{
-        margin-bottom: 30px;
-      }
-      body{
-        background-image: url(../images/backgroudleg.jpg);
-        width: auto;
-        min-height:100vh;
-        object-fit: cover;
-        object-position: bottom;
-        background-size: cover;
-        overflow-x: hidden;
-      }
-      footer{
-        display: flex;
-        justify-content: flex-end;
-        margin-right: 10px;
-      }
-      footer p{
-        margin-right: 20px;
-      }
-      .btn {
-      display: flex;
-      align-items:center;
-      justify-content: left;
-      padding:0 20px;
-      width: 200px;
-      color: white;
-      cursor: pointer;
-      font-size: 15px;
-      border-radius: 10px;
-      transition-duration: 0.4s;
-    }
-    .btn:hover {
-      background-color: rgba(255, 255, 255, 0.2);
-      
-    }
-    .btn p{
-      margin-top: 15px;
-      
-    }
-    .btn img{
-      margin-top: 10px;
-      display: flex;
-      align-items:flex-start;
-      justify-content:flex-end;
-    }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet Gracjan Staszak: a QA tester with a curious mind and a deep passion for Warhammer 40,000 lore.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styling/style.css">
+  <script src="../scripts/navigation.js" defer></script>
+  <script src="../scripts/testers-view.js" defer></script>
+  <title>About me | Gracjan Staszak</title>
 </head>
-<body>
-  <div class="flcontainer">
-    <div class="abcontainer">
-      <h2>Greetings to all of You</h2>
-      <div class="firstpart">
-        <h3>How to say many things in few words?</h3>
-        <p>
-          My name is Gracjan, nice to meet you. Right now I am currently based in Gdansk, Poland. I was born in Szczecin, and after nearly 28 years I moved out.
-          My youth was time of discovering my study path - I've tried different courses of study - from International Relations, Physiotherapy (and 5 more), 
-          to finally (after 8 long years) Psychology in Business, which I graduated. 
-          Apart from that, I was also looking for definition of my career - Gastronomy, Sales and Management in Telecommunications industry.<br/>
-          Finally I have settled into a career in IT - first steps as a Junior Test Lead and QA Tester - and to be honest - I believe this is my place to stay.
-        </p>
-        <p>
-          My free time is divided among three of my passions - Comics, Lego and Warhammer. 
-          If you got any question about DC Comics Silver/Gold Age or if Magnus was right or wrong, don't hesitate to send me a message on
-          <a href="./Contact.html"style="color: #FF5733;">Contact page</a> and we may start some interesting conversation. <br/>
-        </p>
+<body class="page-about">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-site-header data-test-label="Navigation" data-test-note="Try the mobile menu, Tab order and Escape. The current page should remain clearly marked at every width.">
+    <a class="brand" href="../index.html" aria-label="Gracjan Staszak, home"><span class="brand-mark">GS<span>.</span></span><span class="brand-name">Gracjan Staszak<small>QA &amp; TESTING</small></span></a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span>Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <div class="nav-links">
+        <a href="../index.html">Home</a><a href="./Projects.html">Projects</a><a href="./Skills.html">Skills</a><a href="./Experience.html">Experience</a><a href="./About me.html" aria-current="page">About me</a><a class="nav-cta" href="./Contact.html">Let's talk</a>
       </div>
-      <div class="secondpart">
-        <h3>Fast Three Questions</h3>
-        <ol>
-          <li>
-            <h4>Life’s essentials:</h4>
-            Happiness, Development, <br> Seeking of Knowledge.
-          </li>
-          <li>
-            <h4>In contrast - a pain in the neck?</h4>
-            Boredom.
-          </li>
-          <li>
-            <h4>Cat or Dog Person?</h4>
-            Cat, definetely.
-          </li>
+    </nav>
+  </header>
+  <main class="page-shell" id="main" tabindex="-1">
+    <header class="page-heading"><p class="eyebrow">04 / The person behind the portfolio</p><h1>A tester's mindset.<br><em>A lore explorer's curiosity.</em></h1><p>Software quality is my work; Warhammer 40,000 is my passion.</p></header>
+    <div class="about-layout" data-test-label="Readable stories" data-test-note="Long names and links should wrap rather than clip. Try a narrow viewport or larger text and check that the reading order still makes sense.">
+      <article class="story-panel glass-panel">
+        <span class="card-index">01 / BEYOND THE TEST CASES</span><h2>Curiosity doesn't clock out.</h2>
+        <p>Born in Szczecin, now based in Gdansk. My path through Psychology in Business and different industries eventually led me to QA testing and test leadership &mdash; a place that feels right.</p>
+        <p>Outside of work, Warhammer 40,000 lore takes first place. I'm fascinated by its vast history, conflicting perspectives and the connections between characters, factions and events. The deeper I explore, the more questions I find.</p>
+        <p>Comics and Lego still have a place in my world, but 40k is the conversation I can happily get lost in. Want to unravel a piece of lore or debate whether Magnus was right? <a class="text-link" href="./Contact.html">Let's talk.</a></p>
+        <ul class="pill-list" aria-label="Personal interests"><li>Warhammer 40,000 lore</li><li>Worldbuilding</li><li>Comics</li><li>Lego</li></ul>
+      </article>
+      <aside class="questions-panel glass-panel">
+        <span class="card-index">02 / FAST THREE QUESTIONS</span><h2>The short version.</h2>
+        <ol class="question-list">
+          <li><h3>Life's essentials?</h3><p>Happiness, development and seeking knowledge.</p></li>
+          <li><h3>A pain in the neck?</h3><p>Boredom. There's too much to explore.</p></li>
+          <li><h3>Cat or dog person?</h3><p>Cat. Definitely.</p></li>
         </ol>
-        </div>
+        <a class="text-link" href="./Contact.html">Start a conversation <span aria-hidden="true">&nearr;</span></a>
+      </aside>
     </div>
-  </div>
-  
-  <secion>
-    <div class="header">
-      <div class="side-nav">
-          <div class="user">
-            <a href="./About me.html"><img src="../images/my photo.jpg" height="40" class="user-img"></a>
-            <div>
-              <h2>Gracjan Staszak</h2>
-              <a href="mailto:gracjan.staszak@gmail.com"><p>gracjan.staszak@gmail.com</p></a>
-            </div>
-          </div>
-          <div class="ul">
-            <ul>
-              <li><a class="btn" href="./Projects.html"><img src="../images/icons/project.png" alt="Projects"><span>Projects</span></a></li>
-              <li><a class="btn" href="./Skills.html"><img src="../images/icons/skills.png" alt="Skills"><span>Skills</span></a></li>
-              <li><a class="btn" href="./Experience.html"><img src="../images/icons/experience.png" alt="Experience"><span>Experience</span></a></li>
-              <li><a class="btn" href="./About me.html"><img src="../images/icons/info.png" alt="About me"><span>About me</span></a></li>
-              <li><a class="btn" href="./Contact.html"><img src="../images/icons/contact-mail.png" alt="Contact"><span>Contact</span></a></li>
-            </ul>
-            <ul>
-              <li><a class="btn" href="../index.html"><img src="../images/icons/home.png" alt="Home"><span>Home</span></a></li>
-              <li><a class="btn" href="#"><img src="../images/icons/copyright.png" alt="Copy"><span>2026 GS</span></a></li>
-            </ul>
-          </div>
-      </div>
-    </div>
-  </secion>
-<!--
-  <section>
-    <footer class="py-3 my-4">
-      <ul class="footer-nav nav justify-content-center border-bottom pb-0 mb-3">
-        <li class="nav-item"><a href="../subpages/Projects.html" class="nav-link px-2 text-body-secondary">Projects</a></li>
-        <li class="nav-item"><a href="../subpages/Skills.html" class="nav-link px-2 text-body-secondary">Skills</a></li>
-        <li class="nav-item"><a href="../subpages/Experience.html" class="nav-link px-2 text-body-secondary">Experience</a></li>
-        <li class="nav-item"><a href="../subpages/About me.html" class="nav-link px-2 text-body-secondary">About me</a></li>
-        <li class="nav-item"><a href="../subpages/Contact.html" class="nav-link px-2 text-body-secondary">Contact</a></li>
-      </ul>
-      <div class="footer-right">
-        <p class="footer-copyright text-right text-body-secondary">© 2026 Gracjan Staszak</p>
-      </div>
-    </footer>
-  </section>
--->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  </main>
+  <footer class="page-footer"><span>&copy; 2026 Gracjan Staszak</span><span>A little curiosity goes a long way. <a href="./Contact.html">Let's connect &nearr;</a></span></footer>
 </body>
 </html>
