@@ -51,15 +51,3 @@ Website about me :)
   The quantity range is 1–9. All inputs stay local: no requests, storage or analytics.
 - With JavaScript unavailable, inspection controls and the sandbox stay hidden;
   the portfolio links and native contact-form submission still work.
-
-Open `index.html` in a browser or serve the repository with any static web server.
-Internet access is needed for web fonts, the birthday demo image and real
-contact submissions. No package installation or build step is required.
-
-When changing layout, check all nine pages at mobile and desktop widths, mobile
-navigation (including keyboard, short screens and no-JavaScript behaviour), and
-contact validation/success/failure paths.
-Use mocked requests for submission tests to avoid sending real messages.
-Also check inspection on/off, correct-area reports before and after reproducing
-defects, unsuccessful and duplicate bug reports, hint toggling,
-all three reproductions, quantity boundaries and Reset without sending real data.
