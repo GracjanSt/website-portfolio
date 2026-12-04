@@ -1,177 +1,106 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8" >
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-    <link rel="stylesheet" href="./styling/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
-    <title>GS Webpage</title>
-    <style>
-      body{
-          background-image: url(./images/forge.jpg);
-          background-size: cover;
-          background-position: center;
-          min-height: 80vh;
-          background-repeat: no-repeat;
-        }
-      
-      .welcomecontainer{
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        align-items: flex-end;
-        padding: 75px 24px 75px 75px;
-        margin-left: var(--content-offset);
-        margin-top: 100px;
-        width: calc(100% - var(--content-offset) - 10px);
-        max-width: auto;
-        text-align: right;
-      }
-      .welcomecontainer h1{
-        font-size: 100px;
-        margin: 0;
-        line-height: 1;
-      }
-      .welcomecontainer p{
-        margin: 0;
-        font-size: 24px;
-      }
-      .btn {
-      display: flex;
-      align-items:center;
-      justify-content: left;
-      padding:0 20px;
-      width: 200px;
-      color: white;
-      cursor: pointer;
-      font-size: 15px;
-      border-radius: 10px;
-      transition-duration: 0.4s;
-    }
-    .btn:hover {
-      background-color: rgba(255, 255, 255, 0.2);
-      
-    }
-    .btn p{
-      margin-top: 15px;
-      
-    }
-    .btn img{
-      margin-top: 10px;
-      display: flex;
-      align-items:flex-start;
-      justify-content:flex-end;
-    }
-
-    @media (max-width: 600px) {
-      body{
-        background-image: url(./images/forge.jpg);
-        background-size: cover;
-        background-position: center;
-        height:100vh;
-        background-repeat: no-repeat;
-      }
-      h1{
-        font-size: 70px;
-      }
-      p{
-        font-size: 25px;
-      }
-      .welcomecontainer{
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        padding-right: 0;
-        height: auto;
-        padding: 16px;
-      }
-
-      .side-nav{
-        width: 50px;
-      }
-      .user{
-        display: flex;
-        width: fit-content;
-        align-items: center;
-        justify-content: center;
-      }
-      .user-img{
-        display: flex;
-        align-items: flex-start;
-        justify-content: flex-start;
-        margin-left: 0;
-        width: auto;
-        pointer-events: none;
-      }
-      .side-nav img{
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        pointer-events: none;
-        margin-left: 0;
-      }
-      .side-nav:hover p{
-        font-size: 13px;
-      }
-    }
-    
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gracjan Staszak's portfolio: quality assurance, testing, Python and a growing collection of web projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styling/style.css">
+  <script src="./scripts/navigation.js" defer></script>
+  <script src="./scripts/testers-view.js" defer></script>
+  <script src="./scripts/bug-lab.js" defer></script>
+  <title>Gracjan Staszak | QA &amp; Testing</title>
 </head>
-<body>
-  <div class="welcomecontainer">
-    <h1>Hello, World !</h1>
-    <p>Feel free to explore</p>
-  </div>
-  
-  <secion>
-    <div class="header">
-      <div class="side-nav">
-          <div class="user">
-            <a href="./subpages/About me.html"><img src="./images/my photo.jpg" height="40" class="user-img"></a>
-            <div>
-              <h2>Gracjan Staszak</h2>
-              <a href="mailto:gracjan.staszak@gmail.com"><p>gracjan.staszak@gmail.com</p></a>
-            </div>
-          </div>
-          <div class="ul">
-            <ul>
-              <li><a class="btn" href="./subpages/Projects.html"><img src="./images/icons/project.png" alt="Projects"><span>Projects</span></a></li>
-              <li><a class="btn" href="./subpages/Skills.html"><img src="./images/icons/skills.png" alt="Skills"><span>Skills</span></a></li>
-              <li><a class="btn" href="./subpages/Experience.html"><img src="./images/icons/experience.png" alt="Experience"><span>Experience</span></a></li>
-              <li><a class="btn" href="./subpages/About me.html"><img src="./images/icons/info.png" alt="About me"><span>About me</span></a></li>
-              <li><a class="btn" href="./subpages/Contact.html"><img src="./images/icons/contact-mail.png" alt="Contact"><span>Contact</span></a></li>
-            </ul>
-            <ul>
-              <li><a class="btn" href="./index.html"><img src="./images/icons/home.png" alt="Home"><span>Home</span></a></li>
-              <li><a class="btn" href="#"><img src="./images/icons/copyright.png" alt="Copy"><span>2026 GS</span></a></li>
-            </ul>
-          </div>
+<body class="page-home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-site-header data-test-label="Navigation" data-test-note="Check the active link, Tab order and Escape. Below 860 px, every destination should remain reachable in the mobile menu.">
+    <a class="brand" href="./index.html" aria-label="Gracjan Staszak, home">
+      <span class="brand-mark">GS<span>.</span></span>
+      <span class="brand-name">Gracjan Staszak<small>QA &amp; TESTING</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span>Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <div class="nav-links">
+        <a href="./index.html" aria-current="page">Home</a>
+        <a href="./subpages/Projects.html">Projects</a>
+        <a href="./subpages/Skills.html">Skills</a>
+        <a href="./subpages/Experience.html">Experience</a>
+        <a href="./subpages/About me.html">About me</a>
+        <a class="nav-cta" href="./subpages/Contact.html">Let's talk</a>
       </div>
-    </div>
-  </secion>
-  <!--
-<section>
-    <footer class="py-3 my-4">
-      <ul class="footer-nav nav justify-content-center border-bottom pb-0 mb-3">
-        <li class="nav-item"><a href="./subpages/Projects.html" class="nav-link px-2 text-body-secondary">Projects</a></li>
-        <li class="nav-item"><a href="./subpages/Skills.html" class="nav-link px-2 text-body-secondary">Skills</a></li>
-        <li class="nav-item"><a href="./subpages/Experience.html" class="nav-link px-2 text-body-secondary">Experience</a></li>
-        <li class="nav-item"><a href="./subpages/About me.html" class="nav-link px-2 text-body-secondary">About me</a></li>
-        <li class="nav-item"><a href="./subpages/Contact.html" class="nav-link px-2 text-body-secondary">Contact</a></li>
-      </ul>
-      <div class="footer-right">
-        <p class="footer-copyright text-right text-body-secondary">© 2026 Gracjan Staszak</p>
+    </nav>
+  </header>
+  <main class="page-shell" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Welcome to my corner</p>
+        <h1 id="hero-title">A curious mind.<br>A quality-first<br><em>approach.</em></h1>
+        <p>I'm Gracjan. I test, learn and build &mdash; bringing a thoughtful eye to software and a little curiosity to everything else.</p>
+        <div class="hero-actions" data-test-label="Primary actions" data-test-note="Both calls to action lead to real pages. Resize to 320 px and check that the labels remain readable and the focus outline stays visible.">
+          <a class="button" href="./subpages/Projects.html">Explore my work <span aria-hidden="true">&nearr;</span></a>
+          <a class="button button-secondary" href="./subpages/Contact.html">Get in touch</a>
+        </div>
+        <div class="hero-note"><span class="status-dot" aria-hidden="true"></span>Based in Gdansk, Poland</div>
       </div>
-    </footer>
-  </section>
--->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+      <aside class="profile-card glass-panel" aria-label="A little about me">
+        <div class="profile-identity">
+          <img src="./images/avatar.jpg" width="60" height="60" alt="Gracjan Staszak">
+          <div><strong>Gracjan Staszak</strong><p>QA tester &amp; test lead</p></div>
+        </div>
+        <h2>Behind every test,<br>there's a person.</h2>
+        <p>A tester's mindset, a background in psychology and a deep fascination with Warhammer 40,000 lore. Different worlds. One curious mind.</p>
+        <ul class="pill-list" aria-label="Areas of interest"><li>Quality assurance</li><li>Python</li><li>Web development</li></ul>
+        <a class="text-link" href="./subpages/About me.html">A little more about me <span aria-hidden="true">&nearr;</span></a>
+      </aside>
+    </section>
+    <section class="principles" aria-label="My approach">
+      <article class="principle"><span class="card-index">01 / QUALITY</span><h2>Details make a difference.</h2><p>From test plans to the final sign-off, I care about the things that make software work better.</p></article>
+      <article class="principle"><span class="card-index">02 / CURIOSITY</span><h2>Never stop exploring.</h2><p>New tools, small experiments and lessons learned along the way. Progress is a practice.</p></article>
+      <article class="principle"><span class="card-index">03 / CURIOSITY BEYOND WORK</span><h2>Explore deeper worlds.</h2><p>Warhammer 40,000 lore is my biggest passion. Comics and Lego are still part of the picture.</p></article>
+    </section>
+    <section class="qa-lab glass-panel" id="qa-lab" aria-labelledby="bug-title" data-test-label="Isolated QA sandbox" data-test-note="Only this exercise has deliberate defects. Try boundary values, invalid input and repeated reports. It must never send a request or change the real contact form.">
+      <div class="lab-intro">
+        <div><p class="eyebrow">QA playground / Local simulation</p><h2 id="bug-title">Find the bug.</h2><p>A tiny checkout with three deliberate defects. Some areas work correctly. Explore, reproduce and report &mdash; no timer, no tricks outside this box.</p></div>
+        <div class="lab-launch"><span class="interface-label">03 defects / 00 network requests</span><button class="button" id="bug-launch" type="button" aria-expanded="false" aria-controls="bug-challenge" hidden>Start challenge</button></div>
+      </div>
+      <noscript><p class="lab-disclaimer">Enable JavaScript to try the challenge. The rest of the portfolio works without it.</p></noscript>
+      <div id="bug-challenge" class="bug-challenge" hidden>
+        <p class="lab-disclaimer">Deliberately broken demo. Use a fake email: nothing entered here is sent or stored. Quantity range: 1&ndash;9.</p>
+        <div class="bug-layout">
+          <div class="sandbox-card">
+            <p class="interface-label">Demo checkout / Archive cards</p>
+            <h3>Archive card pack</h3>
+            <button class="report-button" type="button" data-report="product" aria-label="Report this area: product details">Report this area</button>
+            <p class="sandbox-price">&euro;12 per item</p>
+            <button class="report-button" type="button" data-report="price" aria-label="Report this area: unit price">Report this area</button>
+            <div class="quantity-row"><span>Quantity</span><div class="quantity-control"><button id="bug-decrease" type="button" aria-label="Decrease quantity">&minus;</button><output id="bug-quantity" aria-label="Quantity" aria-live="polite">2</output><button id="bug-increase" type="button" aria-label="Increase quantity">+</button></div></div>
+            <button class="report-button" type="button" data-report="quantity" aria-label="Report this area: quantity controls">Report this area</button>
+            <div class="sandbox-total"><span>Total</span><output id="bug-total">&euro;12</output></div>
+            <button class="report-button" type="button" data-report="total" aria-label="Report this area: total">Report this area</button>
+            <div class="sandbox-action"><button id="bug-remove" class="button button-secondary" type="button">Remove item</button><button class="report-button" type="button" data-report="remove" aria-label="Report this area: remove action">Report this area</button></div>
+            <form id="bug-checkout" novalidate>
+              <label for="bug-email">Test email <span class="required">*</span></label><input id="bug-email" type="email" placeholder="test@example.com" autocomplete="off" required>
+              <button class="button" type="submit">Place test order</button>
+              <p id="bug-order-status" class="sandbox-status" role="status"></p>
+            </form>
+            <button class="report-button" type="button" data-report="email" aria-label="Report this area: checkout">Report this area</button>
+          </div>
+          <aside class="bug-report" aria-label="Your findings">
+            <p class="interface-label">Investigation log</p><h3 id="bug-progress" aria-live="polite">0 / 3 reproduced</h3>
+            <p id="bug-feedback" role="status">Vary the input and compare what happens with what should happen.</p>
+            <div class="bug-tools"><button id="bug-hints" class="button button-secondary" type="button" aria-pressed="false">Reveal hints</button><button id="bug-reset" class="button button-secondary" type="button">Reset</button></div>
+            <ol class="bug-findings">
+              <li data-finding="total" hidden><strong>Calculation</strong><p>The total stays at &euro;12. It should equal the quantity multiplied by &euro;12.</p></li>
+              <li data-finding="email" hidden><strong>Validation</strong><p>An empty or malformed email is accepted. Submit invalid input, then report the confirmation.</p></li>
+              <li data-finding="remove" hidden><strong>Unexpected action</strong><p>Remove item increases the quantity instead of removing anything. Click it and compare before reporting.</p></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="page-footer"><span>&copy; 2026 Gracjan Staszak</span><span>Tested, not assumed. <a href="./subpages/Contact.html">Let's connect &nearr;</a></span></footer>
 </body>
 </html>

@@ -4,16 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styling/style.css">
   <title>Mondrian Project</title>
   <style>
-   .container{
-      display: grid;
-      justify-content: center;
-      align-items: center;
-   }
       .gridcontainer {
          display: grid;
-         width: min(90vmin, 748px);
+         width: min(100%, 748px);
          aspect-ratio: 1 / 1;
          gap: 0;
          grid-template-rows: 414fr 140fr 155fr 20fr;
@@ -63,9 +62,16 @@
   </style>
 </head>
 
-<body>
-  <div class="container">
-    <div class="gridcontainer">
+<body class="page-demo">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header demo-header">
+    <a class="brand" href="../index.html" aria-label="Gracjan Staszak, home"><span class="brand-mark">GS<span>.</span></span><span class="brand-name">Gracjan Staszak<small>PROJECT NOTEBOOK</small></span></a>
+    <a class="text-link" href="../subpages/Projects.html"><span aria-hidden="true">&larr;</span> All projects</a>
+  </header>
+  <main class="page-shell demo-shell" id="main" tabindex="-1">
+    <header class="page-heading"><p class="eyebrow">CSS Grid / A study in composition</p><h1>Simple shapes.<br><em>Endless possibilities.</em></h1><p>A Mondrian-inspired experiment in colour, proportion and CSS Grid.</p></header>
+    <div class="art-panel glass-panel">
+    <div class="gridcontainer" role="img" aria-label="Mondrian-inspired geometric composition with red, blue, yellow and white rectangles separated by dark lines">
       <div class="redbox"></div>
       <div class="whitebox1"></div>
       <div class="whitebox2"></div>
@@ -75,7 +81,9 @@
       <div class="whitebox5"></div>
       <div class="yellowbox"></div>
       <div class="blackbox"></div>
-    </div>
+      </div>
+    </main>
+    <footer class="page-footer"><span>&copy; 2026 Gracjan Staszak</span><a href="../subpages/Projects.html">Back to the project collection &nearr;</a></footer>
   </div>
 </body>
 
