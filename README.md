@@ -1,6 +1,8 @@
 # website-portfolio
 Website about me :)
 
+[![Playwright Tests](https://github.com/GracjanSt/website---playwright-testing/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/GracjanSt/website---playwright-testing/actions/workflows/playwright.yml)
+
 ## Structure and maintenance
 
 - Static HTML: the home page, five portfolio subpages and three standalone project demos.
