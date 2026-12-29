@@ -1,29 +1,60 @@
 name: Trigger Playwright After Deployment
 
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types:
-      - completed
+  push:
     branches:
       - main
 
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  actions: read
+
+concurrency:
+  group: portfolio-playwright-trigger
+  cancel-in-progress: true
 
 jobs:
   trigger-playwright:
     name: Trigger Playwright Regression Tests
-
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      github.event.workflow_run.conclusion == 'success'
-
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
+      - name: Wait for GitHub Pages deployment
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "Waiting for deployment of commit $GITHUB_SHA"
+
+          for attempt in {1..48}; do
+            result=$(gh api \
+              "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&branch=main" \
+              --jq '[.workflow_runs[] |
+                select(.path == "dynamic/pages/pages-build-deployment")
+              ][0].conclusion // "pending"')
+
+            echo "Attempt $attempt - Deployment status: $result"
+
+            case "$result" in
+              success)
+                echo "Deployment completed successfully."
+                exit 0
+                ;;
+              pending)
+                sleep 10
+                ;;
+              *)
+                echo "Deployment did not succeed: $result"
+                exit 1
+                ;;
+            esac
+          done
+
+          echo "Timeout waiting for GitHub Pages deployment."
+          exit 1
+
       - name: Run Playwright workflow
         env:
           GH_TOKEN: ${{ secrets.PLAYWRIGHT_TRIGGER_TOKEN }}
