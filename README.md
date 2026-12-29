@@ -1,7 +1,24 @@
-# website-portfolio
-Website about me :)
+# Gracjan Staszak | QA portfolio
+
+[Visit the portfolio](https://gracjanst.github.io/website-portfolio/) | [Try Find the bug](https://gracjanst.github.io/website-portfolio/#qa-lab) | [Explore the Playwright tests](https://github.com/GracjanSt/website---playwright-testing)
 
 [![Playwright Tests](https://github.com/GracjanSt/website---playwright-testing/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/GracjanSt/website---playwright-testing/actions/workflows/playwright.yml)
+
+I built this site to show how I approach software quality. You can explore the risks I look for, reproduce three deliberate checkout defects and inspect the tests I run after publishing changes.
+
+## Explore the work
+
+- **Tester's view:** Switch it on to see what I would check on each page, from keyboard navigation to form validation.
+- **Find the bug:** Investigate a simulated checkout. Each finding unlocks a sample bug report with reproduction steps, expected and actual results, and severity.
+- **[Contact form regression](https://github.com/GracjanSt/website---playwright-testing/blob/main/tests/contact.spec.ts):** See how I simulate a slow response and check that a second submission does not send another request.
+
+## After each deployment
+
+On a push to `main`, the [deployment trigger](./.github/workflows/trigger-playwright.yml) checks the GitHub Pages deployment for that commit. Once it succeeds, the trigger starts the [Playwright workflow](https://github.com/GracjanSt/website---playwright-testing/actions/workflows/playwright.yml) in the separate test repository.
+
+The suite runs 35 scenarios in Chromium, Firefox and WebKit (105 executions). It checks the **live site after publication**, so a failed test flags a regression but does not block or roll back the deployment. The badge above shows the latest test workflow result on `main`, not the deployment status.
+
+To maintain this integration, configure `PLAYWRIGHT_TRIGGER_TOKEN` as an Actions secret in this repository with **Actions: Read and write** access limited to the test repository. To check the connection without publishing, run **Trigger Playwright After Deployment** manually. This skips the deployment check.
 
 ## Structure and maintenance
 
