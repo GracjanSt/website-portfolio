@@ -1,5 +1,10 @@
 (() => {
     const launch = document.getElementById('bug-launch');
+    const shortcut = document.getElementById('try-challenge');
+    const meter = document.getElementById('bug-meter');
+    const clues = document.getElementById('bug-clues');
+    const inlineFeedback = document.createElement('span');
+    inlineFeedback.className = 'report-feedback';
     const challenge = document.getElementById('bug-challenge');
     const form = document.getElementById('bug-checkout');
     const email = document.getElementById('bug-email');
@@ -18,7 +23,6 @@
     let quantity = 2;
     let acceptedInvalidEmail = false;
     let removeIncreasedQuantity = false;
-    let hintsVisible = false;
 
     function updateQuantity() {
         quantityOutput.textContent = String(quantity);
@@ -28,18 +32,23 @@
     }
 
     function updateFindings() {
+        meter.value = found.size;
+        progress.textContent = `${found.size} / ${meter.max} reproduced`;
         for (const finding of findings) {
-            finding.hidden = !hintsVisible && !found.has(finding.dataset.finding);
+            finding.hidden = !found.has(finding.dataset.finding);
         }
     }
 
-    launch.hidden = false;
-    launch.addEventListener('click', () => {
-        const open = launch.getAttribute('aria-expanded') !== 'true';
+    function setOpen(open) {
         launch.setAttribute('aria-expanded', String(open));
         launch.textContent = open ? 'Close challenge' : 'Start challenge';
         challenge.hidden = !open;
-    });
+    }
+
+    launch.hidden = false;
+    shortcut.hidden = false;
+    shortcut.addEventListener('click', () => setOpen(true));
+    launch.addEventListener('click', () => setOpen(challenge.hidden));
 
     decrease.addEventListener('click', () => {
         quantity--;
@@ -50,7 +59,6 @@
         updateQuantity();
     });
 
-    
     remove.addEventListener('click', () => {
         quantity++;
         removeIncreasedQuantity = true;
@@ -65,7 +73,9 @@
     for (const button of reports) {
         button.addEventListener('click', () => {
             const key = button.dataset.report;
+            button.after(inlineFeedback);
             if (found.has(key)) {
+                inlineFeedback.textContent = 'Already logged.';
                 feedback.textContent = 'Already logged. The score stays the same.';
                 return;
             }
@@ -91,26 +101,27 @@
             }
 
             if (!reproduced) {
+                inlineFeedback.textContent = 'Not reproduced. Try a different input.';
                 feedback.textContent = 'No defect reproduced in this area. Compare expected and actual behaviour before reporting.';
                 return;
             }
 
             found.add(key);
             button.textContent = 'Logged';
+            button.setAttribute('aria-label', button.getAttribute('aria-label').replace('Report this area', 'Logged'));
             button.classList.add('is-reported');
-            progress.textContent = `${found.size} / 3 reproduced`;
             updateFindings();
-            feedback.textContent = found.size === 3
-                ? 'All three defects reproduced. Tested, not assumed.'
-                : 'Defect reproduced and logged. Its explanation is below.';
+            inlineFeedback.textContent = `${found.size} / ${meter.max} found. See investigation log.`;
+            feedback.textContent = found.size === meter.max
+                ? 'Investigation complete. Two high-severity issues and one medium. Review the sample reports below.'
+                : 'Defect reproduced. Compare your findings with the sample report below.';
         });
     }
 
     hints.addEventListener('click', () => {
-        hintsVisible = !hintsVisible;
-        hints.setAttribute('aria-pressed', String(hintsVisible));
-        hints.textContent = hintsVisible ? 'Hide hints' : 'Reveal hints';
-        updateFindings();
+        clues.hidden = !clues.hidden;
+        hints.setAttribute('aria-pressed', String(!clues.hidden));
+        hints.textContent = clues.hidden ? 'Reveal hints' : 'Hide hints';
         feedback.textContent = 'Hints do not count as discoveries. Reproduce an issue and report it to score.';
     });
 
@@ -119,17 +130,18 @@
         quantity = 2;
         acceptedInvalidEmail = false;
         removeIncreasedQuantity = false;
-        hintsVisible = false;
+        clues.hidden = true;
+        inlineFeedback.remove();
         found.clear();
         updateQuantity();
         updateFindings();
         orderStatus.textContent = '';
-        progress.textContent = '0 / 3 reproduced';
         feedback.textContent = 'Reset. Explore the checkout and find three defects.';
         hints.setAttribute('aria-pressed', 'false');
         hints.textContent = 'Reveal hints';
         for (const button of reports) {
             button.textContent = 'Report this area';
+            button.setAttribute('aria-label', button.getAttribute('aria-label').replace('Logged', 'Report this area'));
             button.classList.remove('is-reported');
         }
     });

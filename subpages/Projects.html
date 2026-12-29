@@ -3,14 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A collection of HTML, CSS and Python projects by Gracjan Staszak.">
+  <meta name="description" content="Explore Gracjan Staszak's Playwright and TypeScript test suite for this portfolio, plus web and Python projects.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styling/style.css">
   <script src="../scripts/navigation.js" defer></script>
   <script src="../scripts/testers-view.js" defer></script>
-  <title>Projects | Gracjan Staszak</title>
+  <title>Playwright Tests, Web &amp; Python Projects | Gracjan Staszak</title>
+  <link rel="canonical" href="https://gracjanst.github.io/website-portfolio/subpages/Projects.html">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gracjanst.github.io/website-portfolio/subpages/Projects.html">
+  <meta property="og:title" content="Playwright Tests, Web &amp; Python Projects | Gracjan Staszak">
+  <meta property="og:description" content="Explore Gracjan Staszak's Playwright and TypeScript test suite for this portfolio, plus web and Python projects.">
+  <meta property="og:image" content="https://gracjanst.github.io/website-portfolio/images/social-preview.jpg">
+  <meta property="og:image:alt" content="Gracjan Staszak, QA Tester and Test Lead">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="page-projects">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,8 +36,24 @@
     <header class="page-heading">
       <p class="eyebrow">01 / Selected projects</p>
       <h1>Small builds.<br><em>Real progress.</em></h1>
-      <p>From my first HTML list to grids and Python experiments. A collection of steps forward, one project at a time.</p>
+      <p>I build this portfolio and test it too. Start with the automated checks, then explore my web and Python projects.</p>
     </header>
+    <article class="qa-feature glass-panel" aria-labelledby="suite-title" data-test-label="Playwright suite" data-test-note="Compare the empty-form scenario with the contact tests on GitHub. Check both the error messages and keyboard focus.">
+      <div>
+        <p class="eyebrow">Featured project / QA automation</p>
+        <h2 id="suite-title">Playwright tests for this portfolio</h2>
+        <p>I use end-to-end tests to catch regressions when I change the site. They follow navigation links, toggle Tester's view and check how the contact form handles invalid input.</p>
+        <ul class="pill-list" aria-label="Tools and techniques"><li>Playwright</li><li>TypeScript</li><li>Page Object Model</li></ul>
+        <a class="button" href="https://github.com/GracjanSt/website---playwright-testing" target="_blank" rel="noopener">View tests on GitHub <span aria-hidden="true">&nearr;</span></a>
+      </div>
+      <div class="qa-scenario">
+        <p class="interface-label">Example / Contact form</p>
+        <h3>Submitting an empty form</h3>
+        <p>Both required fields should show errors. Focus should move to the email field, and the confirmation dialog should stay closed.</p>
+        <a class="text-link" href="https://github.com/GracjanSt/website---playwright-testing/blob/main/tests/contact.spec.ts" target="_blank" rel="noopener">Read the test <span aria-hidden="true">&nearr;</span></a>
+      </div>
+    </article>
+    <h2 class="eyebrow">Web &amp; Python projects</h2>
     <section class="project-grid" aria-label="Project collection" data-test-label="Project previews" data-test-note="Check that each image opens the matching project. Images have intrinsic dimensions; lower previews load lazily. The grid should reflow without horizontal scrolling.">
       <article class="project-card project-featured glass-panel">
         <a class="project-preview" href="../projects/Mondrian.html" target="_blank" rel="noopener" aria-label="Open Mondrian project in a new tab"><img src="../images/mondrian-preview.jpg" width="800" height="553" alt="Current Mondrian project in a dark glass panel" decoding="async"></a>

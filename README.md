@@ -47,7 +47,18 @@ Website about me :)
   Reporting a correct area awards no points and uses the same feedback as an
   unreproduced defect, without labelling it as a decoy.
 - Reports score only reproduced defects, and repeat reports do not increase the
-  score. Hints reveal explanations without awarding points; Reset clears all state.
+  score. The hero link opens the challenge without resetting progress. Hints suggest
+  checks without awarding points. Each discovery unlocks a sample report with
+  reproduction steps, expected and actual results and severity. Reset clears all state.
   The quantity range is 1–9. All inputs stay local: no requests, storage or analytics.
 - With JavaScript unavailable, inspection controls and the sandbox stay hidden;
   the portfolio links and native contact-form submission still work.
+
+## Publishing
+
+The six main pages use static canonical and Open Graph URLs under
+`https://gracjanst.github.io/website-portfolio/`. Update these, the home page
+Person data, sitemap and robots file together if the deployment address changes.
+Twitter cards use the Open Graph title, description and image as fallbacks.
+Submit `sitemap.xml` directly in Search Console. Crawlers only consult
+`robots.txt` at the host root, not in the GitHub Pages project directory.
