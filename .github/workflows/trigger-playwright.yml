@@ -1,0 +1,33 @@
+name: Trigger Playwright After Deployment
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types:
+      - completed
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  trigger-playwright:
+    name: Trigger Playwright Regression Tests
+
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Run Playwright workflow
+        env:
+          GH_TOKEN: ${{ secrets.PLAYWRIGHT_TRIGGER_TOKEN }}
+        run: |
+          gh workflow run playwright.yml \
+            --repo GracjanSt/website---playwright-testing \
+            --ref main
