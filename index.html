@@ -44,11 +44,11 @@
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <div class="nav-links">
         <a href="./index.html" aria-current="page">Home</a>
-        <a href="./subpages/Projects.html">Projects</a>
-        <a href="./subpages/Skills.html">Skills</a>
-        <a href="./subpages/Experience.html">Experience</a>
-        <a href="./subpages/About me.html">About me</a>
-        <a class="nav-cta" href="./subpages/Contact.html">Let's talk</a>
+        <a href="./subpages/projects.html">Projects</a>
+        <a href="./subpages/skills.html">Skills</a>
+        <a href="./subpages/experience.html">Experience</a>
+        <a href="./subpages/about-me.html">About me</a>
+        <a class="nav-cta" href="./subpages/contact.html">Let's talk</a>
       </div>
     </nav>
   </header>
@@ -56,24 +56,23 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow">QA Tester &amp; Test Lead</p>
-        <h1 id="hero-title">A curious mind.<br>A quality-first<br><em>approach.</em></h1>
-        <p>I'm Gracjan. I plan testing, automate checks with Playwright and help teams decide when software is ready to ship.</p>
+        <h1 id="hero-title">I find what others miss.<br><em>Before users do.</em></h1>
+        <p>I'm Gracjan, a QA Tester &amp; Test Lead combining manual testing, Playwright automation and a background in psychology to build better software.</p>
         <div class="hero-actions" data-test-label="Primary actions" data-test-note="Try the challenge link twice. It should keep your progress. At 320 px, check that the labels and focus outlines remain visible.">
           <a class="button" href="#qa-lab" id="try-challenge" hidden>Try my QA challenge <span aria-hidden="true">&darr;</span></a>
-          <a class="button button-secondary" href="./subpages/Contact.html">Get in touch</a>
-          <a class="text-link" href="./subpages/Projects.html">View projects <span aria-hidden="true">&nearr;</span></a>
+          <a class="button button-secondary" href="./subpages/contact.html">Get in touch</a>
         </div>
         <div class="hero-note"><span class="status-dot" aria-hidden="true"></span>Based in Gdansk, Poland</div>
       </div>
-      <aside class="profile-card glass-panel" aria-label="A little about me">
+      <aside class="profile-card glass-panel" aria-label="Professional profile">
         <div class="profile-identity">
           <img src="./images/avatar.jpg" width="60" height="60" alt="Gracjan Staszak">
           <div><strong>Gracjan Staszak</strong><p>QA tester &amp; test lead</p></div>
         </div>
-        <h2>Behind every test,<br>there's a person.</h2>
-        <p>A tester's mindset, a background in psychology and a deep fascination with Warhammer 40,000 lore. Different worlds. One curious mind.</p>
-        <ul class="pill-list" aria-label="Areas of interest"><li>Quality assurance</li><li>Python</li><li>Web development</li></ul>
-        <a class="text-link" href="./subpages/About me.html">A little more about me <span aria-hidden="true">&nearr;</span></a>
+        <h2>Is it ready to ship?</h2>
+        <p>I lead testing from the first risk assessment to release sign-off. I help teams decide what to test first, which defects matter most and what risks remain.</p>
+        <ul class="pill-list" aria-label="Areas of expertise"><li>Test strategy</li><li>Playwright</li><li>Team leadership</li></ul>
+        <a class="text-link" href="./subpages/experience.html">Explore my experience <span aria-hidden="true">&nearr;</span></a>
       </aside>
     </section>
     <section class="qa-feature glass-panel" aria-labelledby="featured-title">
@@ -84,11 +83,6 @@
       </div>
       <a class="button" href="https://github.com/GracjanSt/website---playwright-testing" target="_blank" rel="noopener">View tests on GitHub <span aria-hidden="true">&nearr;</span></a>
     </section>
-    <section class="principles" aria-label="My approach">
-      <article class="principle"><span class="card-index">01 / QUALITY</span><h2>Details make a difference.</h2><p>From test plans to the final sign-off, I care about the things that make software work better.</p></article>
-      <article class="principle"><span class="card-index">02 / CURIOSITY</span><h2>Never stop exploring.</h2><p>New tools, small experiments and lessons learned along the way. Progress is a practice.</p></article>
-      <article class="principle"><span class="card-index">03 / CURIOSITY BEYOND WORK</span><h2>Explore deeper worlds.</h2><p>Warhammer 40,000 lore is my biggest passion. Comics and Lego are still part of the picture.</p></article>
-    </section>
     <section class="qa-lab glass-panel" id="qa-lab" tabindex="-1" aria-labelledby="bug-title" data-test-label="Isolated QA sandbox" data-test-note="Only this exercise has deliberate defects. Try boundary values, invalid input and repeated reports. It must never send a request or change the real contact form.">
       <div class="lab-intro">
         <div><p class="eyebrow">QA playground / Local simulation</p><h2 id="bug-title">Find the bug.</h2><p>A tiny checkout with three deliberate defects. Some areas work correctly. Explore, reproduce and report &mdash; no timer, no tricks outside this box.</p></div>
@@ -96,6 +90,7 @@
       </div>
       <noscript><p class="lab-disclaimer">Enable JavaScript to try the challenge. The rest of the portfolio works without it.</p></noscript>
       <div id="bug-challenge" class="bug-challenge" hidden>
+        <a class="mobile-score" href="#investigation"><span id="mobile-progress">0 / 3 found</span>View log &darr;</a>
         <p class="lab-disclaimer">Deliberately broken demo. Use a fake email: nothing entered here is sent or stored. Quantity range: 1&ndash;9.</p>
         <div class="bug-layout">
           <div class="sandbox-card">
@@ -116,7 +111,7 @@
             </form>
             <button class="report-button" type="button" data-report="email" aria-label="Report this area: checkout">Report this area</button>
           </div>
-          <aside class="bug-report" aria-label="Your findings">
+          <aside class="bug-report" id="investigation" tabindex="-1" aria-label="Your findings">
             <p class="interface-label">Investigation log</p><h3 id="bug-progress" aria-live="polite">0 / 3 reproduced</h3>
             <progress id="bug-meter" aria-labelledby="bug-progress" max="3" value="0"></progress>
             <p id="bug-feedback" role="status">Vary the input and compare what happens with what should happen.</p>
@@ -135,7 +130,24 @@
         </div>
       </div>
     </section>
+    <section class="principles" aria-label="My approach">
+      <article class="principle"><span class="card-index">01 / QUALITY</span><h2>Details make a difference.</h2><p>From test plans to the final sign-off, I care about the things that make software work better.</p></article>
+      <article class="principle"><span class="card-index">02 / CURIOSITY</span><h2>Never stop exploring.</h2><p>New tools, small experiments and lessons learned along the way. Progress is a practice.</p></article>
+      <article class="principle"><span class="card-index">03 / PEOPLE</span><h2>Think like a user.</h2><p>What happens if someone goes back a step, skips a field or taps twice? That's where I start exploring.</p></article>
+    </section>
   </main>
-  <footer class="page-footer"><span>&copy; 2026 Gracjan Staszak</span><span>Tested, not assumed. <a href="./subpages/Contact.html">Let's connect &nearr;</a></span></footer>
+  <footer class="page-footer">
+    <span>&copy; 2026 Gracjan Staszak</span>
+    <a class="warning-link" href="./404.html?you-were-warned" rel="nofollow">
+      <span aria-hidden="true">&#9888;</span>
+      <span>Untested feature</span><span>Proceed anyway?</span>
+    </a>
+    <span>Tested, not assumed. <a href="./subpages/contact.html">Let's connect &nearr;</a></span>
+  </footer>
+  <script>
+    if (location.hostname === 'gracjanst.github.io') {
+      document.querySelector('.warning-link').href = './you-were-warned';
+    }
+  </script>
 </body>
 </html>

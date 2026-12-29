@@ -56,6 +56,14 @@ Website about me :)
 
 ## Publishing
 
+Subpage filenames are lowercase with hyphens. GitHub Pages serves `404.html`
+for missing paths. Its script redirects the five original subpage URLs, keeping
+queries and fragments. Other missing paths show links home, to projects and to
+the contact form. Keep the base path and redirect paths in sync with deployment.
+The home footer's "Untested feature" link intentionally requests the missing
+`you-were-warned` path on GitHub Pages. Local previews use `404.html?you-were-warned`
+to show the same example report without needing a custom HTTP error handler.
+
 The six main pages use static canonical and Open Graph URLs under
 `https://gracjanst.github.io/website-portfolio/`. Update these, the home page
 Person data, sitemap and robots file together if the deployment address changes.

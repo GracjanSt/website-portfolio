@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>404: Page not found | Gracjan Staszak</title>
+  <base href="/website-portfolio/">
+  <script>
+    if (location.pathname.endsWith('/404.html')) document.querySelector('base').remove();
+
+    // GitHub Pages serves this file at the requested URL, including old bookmarks.
+    const redirects = new Map([
+      ['About%20me.html', 'about-me.html'],
+      ['Contact.html', 'contact.html'],
+      ['Experience.html', 'experience.html'],
+      ['Projects.html', 'projects.html'],
+      ['Skills.html', 'skills.html']
+    ]);
+    const oldName = location.pathname.split('/').pop();
+    if (location.pathname === `/website-portfolio/subpages/${oldName}` && redirects.has(oldName)) {
+      location.replace(`/website-portfolio/subpages/${redirects.get(oldName)}${location.search}${location.hash}`);
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="styling/style.css">
+</head>
+<body class="page-home">
+  <main class="page-shell">
+    <section class="hero" aria-labelledby="error-title">
+      <div class="hero-copy">
+        <p class="eyebrow">404 / Page not found</p>
+        <h1 id="error-title">Looks like you<br><em>found a bug!</em></h1>
+        <p>This page may have moved, or the link might be wrong. If you followed a broken link, let me know where you found it.</p>
+        <div class="hero-actions">
+          <a class="button" href="index.html">Back to home</a>
+          <a class="button button-secondary" href="subpages/contact.html">Report a broken link</a>
+        </div>
+      </div>
+      <aside class="profile-card glass-panel" aria-label="Bug report">
+        <p class="interface-label">GS / Defect report 404</p>
+        <h2>Navigation failed</h2>
+        <p><strong>Expected:</strong> A page in Gracjan Staszak's portfolio.</p>
+        <p><strong>Actual:</strong> A missing page and one more test case.</p>
+        <a class="text-link" href="subpages/projects.html">Explore projects &nearr;</a>
+      </aside>
+    </section>
+    <section class="hero" aria-labelledby="warning-title" hidden>
+      <div class="hero-copy">
+        <p class="eyebrow">404 / Untested feature</p>
+        <h1 id="warning-title">Unexpected behaviour <em>detected.</em></h1>
+        <p>Curiosity is a tester's greatest asset.</p>
+        <div class="hero-actions">
+          <a class="button" href="index.html#qa-lab">Try QA Challenge</a>
+          <a class="button button-secondary" href="index.html">Take me back</a>
+        </div>
+      </div>
+      <aside class="profile-card glass-panel" aria-label="Bug report">
+        <p class="interface-label">Bug report #404</p>
+        <h2>User explored an untested feature</h2>
+        <p><strong>Expected:</strong> User follows the intended path.<br><strong>Actual:</strong> User explored an alternative path.</p>
+        <ul class="pill-list"><li>Severity: Low</li><li>Priority: Low</li><li>Status: Works as designed</li></ul>
+      </aside>
+    </section>
+  </main>
+  <script>
+    if (location.pathname === '/website-portfolio/you-were-warned' ||
+        (location.pathname.endsWith('/404.html') && location.search === '?you-were-warned')) {
+      document.querySelector('[aria-labelledby="error-title"]').hidden = true;
+      document.querySelector('[aria-labelledby="warning-title"]').hidden = false;
+    }
+  </script>
+</body>
+</html>

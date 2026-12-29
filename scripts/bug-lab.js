@@ -14,6 +14,7 @@
     const remove = document.getElementById('bug-remove');
     const orderStatus = document.getElementById('bug-order-status');
     const progress = document.getElementById('bug-progress');
+    const mobileProgress = document.getElementById('mobile-progress');
     const feedback = document.getElementById('bug-feedback');
     const hints = document.getElementById('bug-hints');
     const reset = document.getElementById('bug-reset');
@@ -34,6 +35,7 @@
     function updateFindings() {
         meter.value = found.size;
         progress.textContent = `${found.size} / ${meter.max} reproduced`;
+        mobileProgress.textContent = `${found.size} / ${meter.max} found`;
         for (const finding of findings) {
             finding.hidden = !found.has(finding.dataset.finding);
         }
@@ -47,6 +49,7 @@
 
     launch.hidden = false;
     shortcut.hidden = false;
+    if (location.hash === '#qa-lab') setOpen(true);
     shortcut.addEventListener('click', () => setOpen(true));
     launch.addEventListener('click', () => setOpen(challenge.hidden));
 
